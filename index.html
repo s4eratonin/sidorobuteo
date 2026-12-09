@@ -223,6 +223,13 @@ h3{margin:0;font-size:17px;font-weight:700;line-height:1.45;letter-spacing:-.01e
 @media(min-width:760px){.roster{grid-template-columns:repeat(3,1fr)}}
 .roster .k{font-size:12px;letter-spacing:.2em}
 .roster ul{list-style:none;margin:12px 0 0;padding:0;font-size:17px;line-height:1.9}
+.roster .rl li{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.roster .rl b{font-weight:500}
+.roster .rl span{font-size:12px;letter-spacing:.06em;color:var(--mute);text-align:right}
+.roster .card p.with2{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.roster .with2 b{font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:16px;color:var(--ink);margin-left:6px}
+.people i{font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--mute);margin-left:2px}
+.people .w{flex:0 0 100%;font-size:13px;color:var(--mute);margin-top:6px}
 .roster small{font-size:14px;color:var(--soft)}
 details.thanks{border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.016))}
 details.thanks summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;min-height:56px;-webkit-tap-highlight-color:transparent}
@@ -435,7 +442,7 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
         <figure><img src="img/a5.jpg" alt="" loading="lazy"><div class="k mono">커뮤니티</div><h3>함께 하는 리서치</h3><p>리서치 참여자를 구하고, 게시판에서 묻고 답한다.</p></figure>
       </div>
 
-      <div class="people"><span class="k mono">TEAM 꼬라지</span><span>박새라</span><span>엄지원</span><span>이희진</span><span>이예빈</span></div>
+      <div class="people"><span class="k mono">TEAM 꼬라지</span><span>박새라 <i class="mono">Leader, PM</i></span><span>엄지원 <i class="mono">Writer</i></span><span>이희진 <i class="mono">Facilitator</i></span><span>이예빈 <i class="mono">Scheduler</i></span><span class="w mono">with 박다은</span></div>
     </div>
   </section>
 
@@ -510,7 +517,7 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
         <figure><img src="img/b7.jpg" alt="" loading="lazy"><div class="k mono">MY</div><h3>틀린 건 다시 풀 수 있어요</h3><p>틀린 문제와 50점 이하 답은 나의 오답에 모여요</p></figure>
       </div>
 
-      <div class="people"><span class="k mono">TEAM ANSTAR</span><span>이성희</span><span>전하연</span><span>김수민</span><span>남채연</span></div>
+      <div class="people"><span class="k mono">TEAM ANSTAR</span><span>이성희 <i class="mono">Leader</i></span><span>전하연 <i class="mono">Facilitator</i></span><span>김수민 <i class="mono">Writer</i></span><span>남채연 <i class="mono">PM</i></span><span class="w mono">with 정예한</span></div>
     </div>
   </section>
 
@@ -543,8 +550,8 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
       <p class="label mono">06 / PEOPLE</p>
       <h2 class="en">Made by</h2>
       <div class="roster">
-        <div class="card"><div class="k mono" style="color:var(--a)">TEAM A · UXTIONARY</div><ul><li>박새라</li><li>엄지원</li><li>이희진</li><li>이예빈</li></ul></div>
-        <div class="card"><div class="k mono" style="color:var(--b)">TEAM B · SEEDO</div><ul><li>이성희</li><li>전하연</li><li>김수민</li><li>남채연</li></ul></div>
+        <div class="card"><div class="k mono" style="color:var(--a)">TEAM A · UXTIONARY</div><ul class="rl"><li><b>박새라</b><span class="mono">Leader, PM</span></li><li><b>엄지원</b><span class="mono">Writer</span></li><li><b>이희진</b><span class="mono">Facilitator</span></li><li><b>이예빈</b><span class="mono">Scheduler</span></li></ul><p class="with2 mono">with <b>박다은</b></p></div>
+        <div class="card"><div class="k mono" style="color:var(--b)">TEAM B · SEEDO</div><ul class="rl"><li><b>이성희</b><span class="mono">Leader</span></li><li><b>전하연</b><span class="mono">Facilitator</span></li><li><b>김수민</b><span class="mono">Writer</span></li><li><b>남채연</b><span class="mono">PM</span></li></ul><p class="with2 mono">with <b>정예한</b></p></div>
         <div class="card"><div class="k mono t">MENTOR</div><ul><li>이진욱 디렉터</li><li><small>(주)히든피겨스</small></li></ul></div>
       </div>
 
