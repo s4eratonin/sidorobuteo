@@ -142,9 +142,22 @@ h3{margin:0;font-size:17px;font-weight:700;line-height:1.45;letter-spacing:-.01e
 .island{position:absolute;left:50%;top:1.3%;width:31.6%;height:4%;transform:translateX(-50%);background:#000;border-radius:999px;z-index:5}
 .hbar{position:absolute;left:0;bottom:0;width:100%;height:3.06%;z-index:4;transition:background-color .45s}.hbar::after{content:"";position:absolute;left:50%;top:38%;width:35%;height:22%;transform:translateX(-50%);background:rgba(0,0,0,.85);border-radius:99px}
 .shots{position:absolute;left:0;top:6.15%;width:100%;height:90.89%}
-.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0}
-.shots img.on{opacity:1;z-index:1}
-.shots img.in{opacity:1;z-index:2;animation:shotin .5s cubic-bezier(.2,.7,.2,1)}
+.shots>*{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.shots>img{object-fit:cover;object-position:top}
+.shots>.on{opacity:1;z-index:1}
+.shots>.in{opacity:1;z-index:2;animation:shotin .5s cubic-bezier(.2,.7,.2,1)}
+.sc{overflow:hidden;background:#f3f2ee}
+.sc .hd{position:absolute;left:0;top:0;width:100%;height:auto;z-index:2;display:block}
+.sc .bd{position:absolute;left:0;top:7.0175%;width:100%;height:auto;display:block}
+.sc.play .bd{animation:scrolly var(--dur,8s) cubic-bezier(.45,0,.3,1) both}
+@keyframes scrolly{0%,14%{transform:none}48%{transform:translateY(-27.3%)}58%{transform:translateY(-27.3%)}90%,100%{transform:translateY(-61.81%)}}
+.shots>.tap{position:absolute;inset:auto;z-index:3;width:13%;height:auto;aspect-ratio:1;margin:-6.5% 0 0 -6.5%;border-radius:50%;background:rgba(90,70,200,.28);border:2px solid rgba(90,70,200,.75);opacity:0;pointer-events:none}
+.tap.go{animation:tap .9s ease-out both}
+@keyframes tap{0%{opacity:0;transform:scale(1.5)}35%{opacity:1;transform:scale(.8)}60%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.25)}}
+.core{display:grid;grid-template-columns:1fr;gap:36px;margin-top:22px}
+.core .g3{grid-template-columns:1fr}
+@media(min-width:860px){.core{grid-template-columns:minmax(0,1fr) auto;gap:72px;align-items:center}}
+.eg{font-size:11px;letter-spacing:.22em;color:var(--acc);margin-bottom:16px}
 @keyframes shotin{from{opacity:0;transform:translateX(7%)}to{opacity:1;transform:none}}
 .demo .cap{margin-top:18px;font-size:13px;color:var(--soft);min-height:23px;text-align:center}
 .dots{display:flex;justify-content:center;margin-top:6px}
@@ -339,12 +352,33 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
       <p class="sub mono">CORE · 성취감</p>
       <p class="quote">사전을 한 번 다 읽으면,<br><span class="acc">플랫폼 하나를 만든 것이 된다</span></p>
       <p class="lead">UXTIONARY의 핵심은 성취감입니다. 읽은 개념이 실습으로 쌓이고, 쌓인 실습이 눈에 보이는 결과물 하나로 남습니다.</p>
-      <div class="g3" style="margin-top:22px">
-        <div class="card"><span class="num mono">01</span><h3>개념 하나에 실습 하나</h3><p>모든 개념에 실습 문제가 1:1로 대응한다.</p></div>
-        <div class="card"><span class="num mono">02</span><h3>1회독 = 플랫폼 하나</h3><p>사전을 처음부터 끝까지 한 번 풀면, 플랫폼 하나를 직접 만들어 본 것이 된다.</p></div>
-        <div class="card"><span class="num mono">03</span><h3>내 책장에 남는 한 권</h3><p>완성한 플랫폼은 책 한 권이 되어 내 책장에 저장된다.</p></div>
+      <div class="core">
+        <div>
+          <div class="g3">
+            <div class="card"><span class="num mono">01</span><h3>개념 하나에 실습 하나</h3><p>모든 개념에 실습 문제가 1:1로 대응한다.</p></div>
+            <div class="card"><span class="num mono">02</span><h3>1회독 = 플랫폼 하나</h3><p>사전을 처음부터 끝까지 한 번 풀면, 플랫폼 하나를 직접 만들어 본 것이 된다.</p></div>
+            <div class="card"><span class="num mono">03</span><h3>내 책장에 남는 한 권</h3><p>완성한 플랫폼은 책 한 권이 되어 내 책장에 저장된다.</p></div>
+          </div>
+          <p class="ai mono"><b>AI</b><span>개념마다 대응하는 실습 문제는 AI가 만들었습니다.</span></p>
+        </div>
+        <div class="demo" data-demo>
+          <div class="eg mono">EXAMPLE · 모바일 청첩장 책</div>
+          <div class="iphone">
+            <div class="screen">
+              <div class="sbar"><span>9:41</span><svg viewBox="0 0 68 14" aria-hidden="true"><path fill="currentColor" d="M0 10h3v4H0zM5 7h3v7H5zM10 4h3v10h-3zM15 0h3v14h-3z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M25 6.2a9 9 0 0 1 13 0M27.8 9a5 5 0 0 1 7.4 0"/><circle cx="31.5" cy="12" r="1.6" fill="currentColor"/><rect x="44.6" y=".8" width="20" height="12.4" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="46.4" y="2.6" width="16.4" height="8.8" rx="2" fill="currentColor"/><path fill="currentColor" fill-opacity=".5" d="M66 5v4c1-.3 1.6-1 1.6-2S67 5.300 66 5z"/></svg></div>
+              <div class="island"></div>
+              <div class="shots">
+                <img src="img/a3.jpg" alt="UXTIONARY 실습 화면. 위쪽에 화면 보기 버튼이 있다" data-cap="실습 중 · ‘화면 보기’를 누르면" data-sb="#e2e3fb" data-bb="#fefefe" data-dur="3200" data-tap="88,20.8" loading="lazy">
+                <div class="sc" role="img" aria-label="모바일 청첩장 책 화면. 푼 문제만큼 청첩장이 채워지고, 아래에는 개념별로 푼 문제와 정답 여부가 나온다" data-cap="만들고 있는 플랫폼, 그리고 개념별 정답 기록" data-sb="#f3f2ee" data-bb="#f3f2ee" data-dur="9500"><img class="hd" src="img/v_head.jpg" alt="" loading="lazy"><img class="bd" src="img/v_body.jpg" alt="" loading="lazy"></div>
+                <span class="tap" aria-hidden="true"></span>
+              </div>
+              <div class="hbar"></div>
+            </div>
+          </div>
+          <div class="cap"></div>
+          <div class="dots"></div>
+        </div>
       </div>
-      <p class="ai mono"><b>AI</b><span>개념마다 대응하는 실습 문제는 AI가 만들었습니다.</span></p>
 
       <p class="sub mono">MAIN SCREEN</p>
       <div class="screens">
@@ -585,24 +619,34 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
 
   /* iPhone 화면 넘기기 */
   Array.prototype.forEach.call(document.querySelectorAll('[data-demo]'),function(d){
-    var imgs=d.querySelectorAll('.shots img'), cap=d.querySelector('.cap'), dots=d.querySelector('.dots'), sb=d.querySelector('.sbar'), hb=d.querySelector('.hbar'), i=-1, timer=null, btns=[], busy=null;
+    var shots=d.querySelector('.shots'), imgs=Array.prototype.filter.call(shots.children,function(e){return !e.classList.contains('tap')});
+    var tap=shots.querySelector('.tap'), cap=d.querySelector('.cap'), dots=d.querySelector('.dots'), sb=d.querySelector('.sbar'), hb=d.querySelector('.hbar');
+    var i=-1, timer=null, tapT=null, btns=[], busy=null, running=false;
+    function dur(el){return parseInt(el.getAttribute('data-dur'),10)||2800}
     function go(k){
-      k=(k+imgs.length)%imgs.length;if(k===i)return;
-      var old=i>=0?imgs[i]:null, nw=imgs[k];i=k;
-      clearTimeout(busy);
-      Array.prototype.forEach.call(imgs,function(im){if(im!==old&&im!==nw)im.classList.remove('on','in')});
-      if(old){old.classList.remove('in');old.classList.add('on')}
-      nw.classList.add('in');
-      busy=setTimeout(function(){Array.prototype.forEach.call(imgs,function(im){im.classList.remove('on','in')});nw.classList.add('on')},520);
+      k=(k+imgs.length)%imgs.length;
+      var old=i>=0?imgs[i]:null, nw=imgs[k];
+      if(k!==i){
+        i=k;clearTimeout(busy);
+        imgs.forEach(function(im){if(im!==old&&im!==nw)im.classList.remove('on','in')});
+        if(old){old.classList.remove('in');old.classList.add('on')}
+        nw.classList.add('in');
+        busy=setTimeout(function(){imgs.forEach(function(im){im.classList.remove('on','in')});nw.classList.add('on')},520);
+      }
       btns.forEach(function(b,j){b.classList.toggle('on',j===k)});
       cap.textContent=nw.getAttribute('data-cap')||'';
       sb.style.backgroundColor=nw.getAttribute('data-sb')||'#f6f6f6';hb.style.backgroundColor=nw.getAttribute('data-bb')||'#fff';
+      if(nw.classList.contains('sc')){nw.style.setProperty('--dur',dur(nw)+'ms');nw.classList.remove('play');void nw.offsetWidth;if(!reduce)nw.classList.add('play')}
+      clearTimeout(tapT);
+      if(tap){tap.classList.remove('go');var tp=nw.getAttribute('data-tap');
+        if(tp&&!reduce){var xy=tp.split(',');tap.style.left=xy[0]+'%';tap.style.top=xy[1]+'%';tapT=setTimeout(function(){void tap.offsetWidth;tap.classList.add('go')},Math.max(300,dur(nw)-1150))}}
     }
-    Array.prototype.forEach.call(imgs,function(im,j){
+    function queue(){clearTimeout(timer);if(!running||reduce)return;timer=setTimeout(function(){go(i+1);queue()},dur(imgs[i]))}
+    imgs.forEach(function(im,j){
       var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(j+1)+'번째 화면');
-      b.addEventListener('click',function(){go(j);stop();start()});dots.appendChild(b);btns.push(b)});
-    function start(){if(reduce||timer)return;timer=setInterval(function(){go(i+1)},2800)}
-    function stop(){clearInterval(timer);timer=null}
+      b.addEventListener('click',function(){go(j);queue()});dots.appendChild(b);btns.push(b)});
+    function start(){if(running)return;running=true;go(i<0?0:i);queue()}
+    function stop(){running=false;clearTimeout(timer)}
     go(0);
     if('IntersectionObserver' in window){new IntersectionObserver(function(en){en[0].isIntersecting?start():stop()},{threshold:.35}).observe(d)}else{start()}
   });
