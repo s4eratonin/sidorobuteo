@@ -92,6 +92,8 @@ h2{margin:0 0 18px;font-size:clamp(25px,6.6vw,40px);font-weight:700;letter-spaci
 h2.en{font-family:'JetBrains Mono','Noto Sans KR',monospace;font-weight:300;color:var(--teal);letter-spacing:-.01em}
 .lead{max-width:680px;font-size:clamp(15px,4vw,17px);line-height:1.8;color:var(--soft);margin:0}
 .lead b{color:#fff;font-weight:500}
+.lead,.card p,.screens p,.steps .row p,.say,.quote,h2,h3,.gate-note{text-wrap:pretty}
+.nb{white-space:nowrap}
 h3{margin:0;font-size:17px;font-weight:700;line-height:1.45;letter-spacing:-.01em}
 .sub{font-size:12px;letter-spacing:.24em;color:var(--mute);margin:calc(var(--sec)*.72) 0 20px;display:flex;align-items:center;gap:14px}
 .sub::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -217,13 +219,13 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
     <img class="gate-logo" src="logo.svg" alt="THE ANSWER">
     <form class="gate-form" id="gateForm" autocomplete="off" novalidate>
       <p class="hello mono"><span class="t">&gt;</span> login --exhibition 26-2</p>
-      <label class="field" id="fId"><span class="k mono">student id</span>
+      <label class="field" id="fId"><span class="k mono">student id <span style="color:var(--mute)">· 학번이 없으면 0을 입력해주세요</span></span>
         <span class="row"><span class="mono t" aria-hidden="true">&gt;</span><input id="gid" name="sid" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="학번" aria-required="true"></span></label>
       <label class="field" id="fName"><span class="k mono">name</span>
         <span class="row"><span class="mono t" aria-hidden="true">&gt;</span><input id="gname" name="name" type="text" maxlength="20" placeholder="이름" aria-required="true"></span></label>
       <p class="gate-err" id="gerr" role="alert"></p>
       <button class="btn" type="submit">ENTER</button>
-      <p class="gate-note">학번과 이름은 HUSS 제출용 방문 기록으로만 쓰입니다. 페이지에는 학번 없이, 이름 가운데 글자를 가려서 표시합니다.</p>
+      <p class="gate-note">학번과 이름은 HUSS 제출용 방문 기록으로만 쓰입니다.<br>페이지에는 학번 없이, 이름 가운데 글자를 가려서 표시합니다.</p>
     </form>
     <div class="boot mono" id="boot" aria-live="polite"></div>
   </div>
@@ -274,7 +276,7 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
     <div class="wrap">
       <p class="label mono">02 / SECRET MISSION</p>
       <h2>서로의 과정도, 결과물도<br>끝까지 몰랐습니다</h2>
-      <p class="lead">같은 목표를 받은 두 팀은 <b>12월 12일 최종 발표</b>까지 서로의 과정과 결과물을 하나도 알지 못한 채 프로젝트를 진행했습니다. 이 전시에서 두 팀의 결과물을 직접 써 보고, 그 과정을 함께 볼 수 있습니다.</p>
+      <p class="lead">같은 목표를 받은 두 팀은 <b>12월 12일 최종 발표</b>까지 서로의 과정과 결과물을 하나도 알지 못한 채 프로젝트를 진행했습니다. 이 전시에서 두 팀의 결과물을 직접 써 보고, 그 과정을 함께 <span class="nb">볼 수 있습니다.</span></p>
       <div class="vs" aria-hidden="true">
         <div class="side"><div class="k mono">TEAM A</div><div class="n">???</div><span class="redact" style="width:82%"></span><span class="redact" style="width:56%"></span></div>
         <div class="lock mono"><i></i><span>CLASSIFIED<br>UNTIL 12.12</span><i></i></div>
@@ -320,7 +322,7 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
       <p class="lead" style="margin-top:12px">게슈탈트 이론, 피츠의 법칙, 시스템 상태의 가시성. 개념의 이름과 뜻은 알아도, 화면을 만들 때 제대로 적용하고 있는지는 확신하기 어렵습니다. 기존의 학습은 대부분 읽고 이해하는 데서 끝나기 때문입니다.</p>
 
       <p class="sub mono">KEY INSIGHT</p>
-      <p class="quote">이론을 몰라서가 아니라,<br><span class="acc">써 볼 기회가 없어서</span></p>
+      <p class="quote">나는 UX를 생각하는 디자이너일까,<br><span class="acc">UI만 바꾸고 있는 걸까</span></p>
       <div class="g3 ins">
         <div class="card"><span class="num mono">01</span><h3>찾은 개념이 학습으로 이어지지 않는다</h3><p>→ 개념마다 실습 문제를 하나씩 연결</p></div>
         <div class="card"><span class="num mono">02</span><h3>이해와 적용 사이에 간격이 있다</h3><p>→ 읽은 자리에서 바로 푸는 실습 탭</p></div>
@@ -523,7 +525,7 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
     typeLines([
       {t:'> whoami'},
       {t:v.name,c:'me',instant:true,wait:220},
-      {t:'> authenticate --visitor '+v.sid.replace(/.(?=.{2})/g,'*')},
+      {t:'> authenticate --visitor '+(v.sid==='0'?'guest':v.sid.replace(/.(?=.{2})/g,'*'))},
       {t:'  access granted ✓',c:'ok',instant:true,wait:260},
       {t:'> open exhibition --from attempts',wait:240},
       {t:'welcome to "The Answer"',c:'big',sp:26,wait:120},
@@ -538,9 +540,9 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var sid=$('gid').value.replace(/\s/g,''), name=$('gname').value.trim().replace(/\s+/g,' ').slice(0,20);
-    var badId=!/^\d{5,10}$/.test(sid), badName=name.length<2;
+    var badId=!/^(0|\d{5,10})$/.test(sid), badName=name.length<2;
     $('fId').classList.toggle('bad',badId);$('fName').classList.toggle('bad',badName);
-    if(badId||badName){$('gerr').textContent=badId?'학번을 숫자로 적어 주세요.':'이름을 적어 주세요.';(badId?$('gid'):$('gname')).focus();return}
+    if(badId||badName){$('gerr').textContent=badId?'학번을 숫자로 적어 주세요. 학번이 없으면 0을 입력해주세요.':'이름을 적어 주세요.';(badId?$('gid'):$('gname')).focus();return}
     $('gerr').textContent='';
     var v={sid:sid,name:name};save(v);showWho(name);record(v);renderNames();
     try{document.activeElement.blur()}catch(e){}
