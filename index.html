@@ -249,6 +249,25 @@ footer .row{display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:w
 footer img{height:15px;width:auto;display:block}
 footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;letter-spacing:0;line-height:1.7;color:rgba(222,228,255,.5)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+.flow{display:grid;gap:var(--gap);margin-top:var(--gap);align-items:center}
+.flow .g3{grid-template-columns:repeat(2,1fr)}
+.flowcards .card{cursor:pointer;transition:border-color .2s,background .2s}
+.flowcards .card.on{border-color:var(--acc);background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03))}
+.flowcards .card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(min-width:900px){.flow{grid-template-columns:minmax(260px,340px) 1fr;gap:calc(var(--gap)*2)}}
+.fbshots{display:grid;grid-template-columns:1fr;gap:var(--gap);margin-top:var(--gap);justify-items:center}
+.fbshots figure{margin:0;width:100%;max-width:300px}
+.fbshots img{width:100%;aspect-ratio:393/798;object-fit:cover;display:block;border-radius:22px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.fbshots figcaption{margin-top:12px;font-size:13px;color:var(--soft);text-align:center}
+@media(min-width:620px){.fbshots{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center}}
+.chars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin-top:var(--gap)}
+.chars figure{margin:0;text-align:center;min-width:0}
+.chars img{width:100%;max-width:120px;aspect-ratio:1/1;object-fit:contain;display:block;margin:0 auto}
+.chars figcaption{margin-top:8px;font-size:12px;line-height:1.5;color:var(--mute)}
+.chars figcaption b{display:block;color:var(--ink);font-weight:500;font-size:13px}
+.chars figcaption span{display:block}
+@media(min-width:860px){.chars{grid-template-columns:repeat(6,1fr)}}
 </style>
 </head>
 <body class="locked">
@@ -507,13 +526,34 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
 
       <p class="sub mono">LEARNING FLOW</p>
       <h3 style="font-size:clamp(19px,5vw,22px)">10분이면 원칙 하나, 다섯 단계로 익혀요</h3>
-      <div class="g3" style="margin-top:var(--gap)">
-        <div class="card"><span class="num mono">01</span><h3>Warm-Up</h3><p>느낀 대로 먼저 한 줄</p></div>
-        <div class="card"><span class="num mono">02</span><h3>개념 카드</h3><p>이름과 뜻 → 사례 → 말하는 틀</p></div>
-        <div class="card"><span class="num mono">03</span><h3>실습 1</h3><p>단계별로 고르기</p></div>
-        <div class="card"><span class="num mono">04</span><h3>실습 2</h3><p>다시 쓰기 (F·P·C)</p></div>
-        <div class="card"><span class="num mono">05</span><h3>실습 3</h3><p>새로 쓰기 + 개선안</p></div>
-        <div class="card"><span class="num mono">06</span><h3>완료</h3><p>느낌이 근거가 됐어요</p></div>
+      <div class="flow">
+        <div class="demo" data-demo data-flow>
+          <div class="iphone">
+            <div class="screen">
+              <div class="sbar"><span>9:41</span><svg viewBox="0 0 68 14" aria-hidden="true"><path fill="currentColor" d="M0 10h3v4H0zM5 7h3v7H5zM10 4h3v10h-3zM15 0h3v14h-3z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M25 6.2a9 9 0 0 1 13 0M27.8 9a5 5 0 0 1 7.4 0"/><circle cx="31.5" cy="12" r="1.6" fill="currentColor"/><rect x="44.6" y=".8" width="20" height="12.4" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="46.4" y="2.6" width="16.4" height="8.8" rx="2" fill="currentColor"/><path fill="currentColor" fill-opacity=".5" d="M66 5v4c1-.3 1.6-1 1.6-2S67 5.300 66 5z"/></svg></div>
+              <div class="island"></div>
+              <div class="shots">
+                <img src="img/b8.jpg" alt="SEEDO Warm-Up 화면. 싹수의 질문과 사진, 내가 쓴 한 줄" data-cap="Warm-Up · 느낀 대로 먼저 한 줄" data-sb="#f6f6f6" data-bb="#f6f6f6" loading="lazy">
+                <img src="img/b9.jpg" alt="SEEDO 개념 카드 첫 장. 이름과 뜻" data-cap="개념 카드 · 이름과 뜻 → 사례 → 말하는 틀" data-sb="#f6f6f6" data-bb="#f6f6f6" loading="lazy">
+                <img src="img/b10.jpg" alt="SEEDO 실습 1. 세 단계 탭이 있는 고르기 화면" data-cap="실습 1 · 단계별로 고르기" data-sb="#f6f6f6" data-bb="#f6f6f6" loading="lazy">
+                <img src="img/b11.jpg" alt="SEEDO 실습 2. F·P·C 입력칸에 답을 쓴 화면" data-cap="실습 2 · 아까 쓴 화면을 이유로 다시 쓰기" data-sb="#f6f6f6" data-bb="#f6f6f6" loading="lazy">
+                <img src="img/b12.jpg" alt="SEEDO 실습 3. 새 문제에 F·P·C와 개선안을 쓴 화면" data-cap="실습 3 · 새 문제에 개선안까지" data-sb="#f6f6f6" data-bb="#f6f6f6" loading="lazy">
+                <img src="img/b13.jpg" alt="SEEDO 완료 화면" data-cap="완료 · 느낌이 근거가 됐어요" data-sb="#f6f6f6" data-bb="#f6f6f6" loading="lazy">
+              </div>
+              <div class="hbar"></div>
+            </div>
+          </div>
+          <div class="cap"></div>
+          <div class="dots"></div>
+        </div>
+      <div class="g3 flowcards">
+        <div class="card" role="button" tabindex="0" data-go="0"><span class="num mono">01</span><h3>Warm-Up</h3><p>느낀 대로 먼저 한 줄</p></div>
+        <div class="card" role="button" tabindex="0" data-go="1"><span class="num mono">02</span><h3>개념 카드</h3><p>이름과 뜻 → 사례 → 말하는 틀</p></div>
+        <div class="card" role="button" tabindex="0" data-go="2"><span class="num mono">03</span><h3>실습 1</h3><p>단계별로 고르기</p></div>
+        <div class="card" role="button" tabindex="0" data-go="3"><span class="num mono">04</span><h3>실습 2</h3><p>다시 쓰기 (F·P·C)</p></div>
+        <div class="card" role="button" tabindex="0" data-go="4"><span class="num mono">05</span><h3>실습 3</h3><p>새로 쓰기 + 개선안</p></div>
+        <div class="card" role="button" tabindex="0" data-go="5"><span class="num mono">06</span><h3>완료</h3><p>느낌이 근거가 됐어요</p></div>
+      </div>
       </div>
 
       <p class="sub mono">AI FEEDBACK</p>
@@ -524,9 +564,22 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
         <div class="row"><div class="k"><span class="mono">AI</span> 채점 · 피드백</div><div><h3>AI(Claude)가 내 답을 읽고 써요</h3><p>빠진 근거를 짚고, 기준 답과 비교해 고칠 점과 고친 화면까지 보여 줘요.</p></div></div>
       </div>
 
+      <div class="fbshots">
+        <figure><img src="img/b14.jpg" alt="AI 피드백 화면 위쪽. 싹수의 한마디와 내 답에 F·P·C가 색으로 표시되어 있다" loading="lazy"><figcaption>총평 · 내 답</figcaption></figure>
+        <figure><img src="img/b15.jpg" alt="AI 피드백 화면 아래쪽. 기준 답과 고친 화면 보기가 펼쳐져 있다" loading="lazy"><figcaption>기준 답 · 고친 화면 보기</figcaption></figure>
+      </div>
+
       <p class="sub mono">KEEP GOING</p>
       <h3 style="font-size:clamp(19px,5vw,22px)">싹수가 자라고, 틀린 건 다시 풀어요</h3>
       <p class="lead" style="margin-top:12px">매일 하면 새싹이 꽃으로 피고, 며칠 쉬면 싹수가 까칠해져요.</p>
+      <div class="chars">
+        <figure><img src="https://seedo-ashy.vercel.app/assets/char-flower.png" alt="싹수 캐릭터, 3일 연속 상태" loading="lazy"><figcaption><b>3일 연속</b><span>“오, 싹수가 좀 보이는데~”</span></figcaption></figure>
+        <figure><img src="https://seedo-ashy.vercel.app/assets/char-home.png" alt="싹수 캐릭터, 기본 상태" loading="lazy"><figcaption><b>기본</b></figcaption></figure>
+        <figure><img src="https://seedo-ashy.vercel.app/assets/char-grumpy.png" alt="싹수 캐릭터, 1일 쉼 상태" loading="lazy"><figcaption><b>1일 쉼</b><span>“어제 뭐했냐? ;; 좀 그렇다?”</span></figcaption></figure>
+        <figure><img src="https://seedo-ashy.vercel.app/assets/char-yellow.png" alt="싹수 캐릭터, 2일 쉼 상태" loading="lazy"><figcaption><b>2일 쉼</b><span>“싹수 노래지는 소리가…”</span></figcaption></figure>
+        <figure><img src="https://seedo-ashy.vercel.app/assets/char-spoon.png" alt="싹수 캐릭터, 3일 쉼 상태" loading="lazy"><figcaption><b>3일 쉼</b><span>“너 이러다 흙수저 되는 수가 있어”</span></figcaption></figure>
+        <figure><img src="https://seedo-ashy.vercel.app/assets/char-angry.png" alt="싹수 캐릭터, 4일 쉼 상태" loading="lazy"><figcaption><b>4일 쉼</b><span>“너 진짜 흙수저 되고싶어?!!”</span></figcaption></figure>
+      </div>
       <div class="g3" style="margin-top:var(--gap)">
         <div class="card"><span class="num mono">01</span><h3>연속 학습일</h3><p>이번 주 학습을 요일별로 보여 줘요. 연속으로 하면 싹수에 꽃이 펴요.</p></div>
         <div class="card"><span class="num mono">02</span><h3>이어서 하기</h3><p>중간에 나가도 그 자리부터 다시 시작해요.</p></div>
@@ -730,6 +783,19 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
     go(0);
     if('IntersectionObserver' in window){new IntersectionObserver(function(en){en[0].isIntersecting?start():stop()},{threshold:.35}).observe(d)}else{start()}
   });
+  Array.prototype.forEach.call(document.querySelectorAll('.flow'),function(f){
+    var d=f.querySelector('[data-flow]'),cards=f.querySelectorAll('.flowcards .card');if(!d||!cards.length)return;
+    var dots=d.querySelectorAll('.dots button');
+    function sync(){Array.prototype.forEach.call(cards,function(c,j){c.classList.toggle('on',!!dots[j]&&dots[j].classList.contains('on'))})}
+    Array.prototype.forEach.call(cards,function(c,j){
+      function act(){if(dots[j])dots[j].click()}
+      c.addEventListener('click',act);
+      c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+    });
+    if('MutationObserver' in window){Array.prototype.forEach.call(dots,function(b){new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['class']})})}
+    sync();
+  });
+
 })();
 </script>
 </body>
