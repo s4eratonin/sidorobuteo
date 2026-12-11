@@ -268,6 +268,13 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
 .chars figcaption b{display:block;color:var(--ink);font-weight:500;font-size:13px}
 .chars figcaption span{display:block}
 @media(min-width:860px){.chars{grid-template-columns:repeat(6,1fr)}}
+
+.fbwrap{display:grid;gap:var(--gap);align-items:start}
+.fbwrap .fbtext .lead{margin-top:12px}
+.fbwrap .fbshots{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:center;margin-top:var(--gap);gap:14px;max-width:640px;width:100%;justify-self:center}
+.fbwrap .fbshots figure{max-width:300px}
+@media(max-width:359px){.fbwrap .fbshots{grid-template-columns:1fr}}
+@media(min-width:980px){.fbwrap{grid-template-columns:5fr 7fr;gap:calc(var(--gap)*2)}.fbwrap .fbshots{margin-top:12px;gap:var(--gap);max-width:none}.fbwrap .fbshots figure{max-width:none}.fbwrap .fbshots img{max-height:calc(100vh - 170px);width:auto;max-width:100%;margin:0 auto}}
 </style>
 </head>
 <body class="locked">
@@ -483,12 +490,12 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
               <div class="sbar"><span>9:41</span><svg viewBox="0 0 68 14" aria-hidden="true"><path fill="currentColor" d="M0 10h3v4H0zM5 7h3v7H5zM10 4h3v10h-3zM15 0h3v14h-3z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M25 6.2a9 9 0 0 1 13 0M27.8 9a5 5 0 0 1 7.4 0"/><circle cx="31.5" cy="12" r="1.6" fill="currentColor"/><rect x="44.6" y=".8" width="20" height="12.4" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="46.4" y="2.6" width="16.4" height="8.8" rx="2" fill="currentColor"/><path fill="currentColor" fill-opacity=".5" d="M66 5v4c1-.3 1.6-1 1.6-2S67 5.300 66 5z"/></svg></div>
               <div class="island"></div>
               <div class="shots">
-                <img src="img/b1.jpg" alt="SEEDO 시작 화면" data-cap="SEEDO" data-sb="#ffffff" data-bb="#ffffff">
-                <img src="img/b2.jpg" alt="SEEDO 캐릭터 싹수 소개" data-cap="안녕, 나는 싹수야" data-sb="#f6f6f6" data-bb="#f6f6f6" loading="lazy">
-                <img src="img/b3.jpg" alt="SEEDO 홈 화면" data-cap="홈 · 오늘의 학습으로 시작해요" data-sb="#f6f6f6" data-bb="#ffffff" loading="lazy">
-                <img src="img/b5.jpg" alt="SEEDO Warm-up 화면" data-cap="Warm-up · 느낀 대로 먼저 한 줄" data-sb="#f6f6f6" data-bb="#f6f6f6" loading="lazy">
-                <img src="img/b6.jpg" alt="SEEDO 학습 목록" data-cap="학습 · 원칙별로 골라서" data-sb="#f5f6f5" data-bb="#ffffff" loading="lazy">
-                <img src="img/b7.jpg" alt="SEEDO MY 화면" data-cap="MY · 나의 오답 다시 풀기" data-sb="#f6f6f6" data-bb="#ffffff" loading="lazy">
+                <img src="img/b1.jpg?v=2" alt="SEEDO 시작 화면" data-cap="SEEDO" data-sb="#ffffff" data-bb="#ffffff">
+                <img src="img/b2.jpg?v=2" alt="SEEDO 캐릭터 싹수 소개" data-cap="안녕, 나는 싹수야" data-sb="#f6f6f6" data-bb="#f6f6f6" loading="lazy">
+                <img src="img/b3.jpg?v=2" alt="SEEDO 홈 화면" data-cap="홈 · 오늘의 학습으로 시작해요" data-sb="#f6f6f6" data-bb="#ffffff" loading="lazy">
+                <img src="img/b5.jpg?v=2" alt="SEEDO Warm-up 화면" data-cap="Warm-up · 느낀 대로 먼저 한 줄" data-sb="#f6f6f6" data-bb="#f6f6f6" loading="lazy">
+                <img src="img/b6.jpg?v=2" alt="SEEDO 학습 목록" data-cap="학습 · 원칙별로 골라서" data-sb="#f6f6f6" data-bb="#ffffff" loading="lazy">
+                <img src="img/b7.jpg?v=2" alt="SEEDO MY 화면" data-cap="MY · 나의 오답 다시 풀기" data-sb="#f6f6f6" data-bb="#ffffff" loading="lazy">
               </div>
               <div class="hbar"></div>
             </div>
@@ -558,15 +565,18 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
 
       <p class="sub mono">AI FEEDBACK</p>
       <h3 style="font-size:clamp(19px,5vw,22px)">점수 대신, 싹수의 구체적인 피드백</h3>
+      <div class="fbwrap">
+        <div class="fbtext">
       <p class="lead" style="margin-top:12px">내가 쓴 답을 AI가 읽고, 맞았는지보다 어디가 빠졌는지를 짚어 줘요. 총평, 내 답, 기준 답, 고친 화면 순서로 보여 줘요.</p>
       <div class="steps" style="margin-top:var(--gap)">
         <div class="row"><div class="k"><span class="mono">HUMAN</span> 문제 · 기준 답</div><div><h3>문제 하나하나 직접 검수했어요</h3><p>AI가 만든 사례 사진과 질문 초안을 직접 확인하고 다시 구성했어요.</p></div></div>
         <div class="row"><div class="k"><span class="mono">AI</span> 채점 · 피드백</div><div><h3>AI(Claude)가 내 답을 읽고 써요</h3><p>빠진 근거를 짚고, 기준 답과 비교해 고칠 점과 고친 화면까지 보여 줘요.</p></div></div>
       </div>
-
-      <div class="fbshots">
+        </div>
+        <div class="fbshots">
         <figure><img src="img/b14.jpg" alt="AI 피드백 화면 위쪽. 싹수의 한마디와 내 답에 F·P·C가 색으로 표시되어 있다" loading="lazy"><figcaption>총평 · 내 답</figcaption></figure>
         <figure><img src="img/b15.jpg" alt="AI 피드백 화면 아래쪽. 기준 답과 고친 화면 보기가 펼쳐져 있다" loading="lazy"><figcaption>기준 답 · 고친 화면 보기</figcaption></figure>
+      </div>
       </div>
 
       <p class="sub mono">KEEP GOING</p>
@@ -598,10 +608,10 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
 
       <p class="sub mono">MAIN SCREEN</p>
       <div class="screens">
-        <figure><img src="img/b3.jpg" alt="" loading="lazy"><div class="k mono">HOME</div><h3>오늘의 학습으로 시작해요</h3><p>질문과 사례 이미지로 호기심을 던져요</p></figure>
-        <figure><img src="img/b5.jpg" alt="" loading="lazy"><div class="k mono">WARM-UP</div><h3>느낀 대로 먼저 말해요</h3><p>싹수의 질문에 느낀 점을 한 줄로 적어요</p></figure>
-        <figure><img src="img/b6.jpg" alt="" loading="lazy"><div class="k mono">학습</div><h3>배울 원칙을 한눈에</h3><p>원칙의 이름을 몰라도 검색으로 찾을 수 있어요</p></figure>
-        <figure><img src="img/b7.jpg" alt="" loading="lazy"><div class="k mono">MY</div><h3>틀린 건 다시 풀 수 있어요</h3><p>틀린 문제와 50점 이하 답은 나의 오답에 모여요</p></figure>
+        <figure><img src="img/b3.jpg?v=2" alt="" loading="lazy"><div class="k mono">HOME</div><h3>오늘의 학습으로 시작해요</h3><p>질문과 사례 이미지로 호기심을 던져요</p></figure>
+        <figure><img src="img/b5.jpg?v=2" alt="" loading="lazy"><div class="k mono">WARM-UP</div><h3>느낀 대로 먼저 말해요</h3><p>싹수의 질문에 느낀 점을 한 줄로 적어요</p></figure>
+        <figure><img src="img/b6.jpg?v=2" alt="" loading="lazy"><div class="k mono">학습</div><h3>배울 원칙을 한눈에</h3><p>원칙의 이름을 몰라도 검색으로 찾을 수 있어요</p></figure>
+        <figure><img src="img/b7.jpg?v=2" alt="" loading="lazy"><div class="k mono">MY</div><h3>틀린 건 다시 풀 수 있어요</h3><p>틀린 문제와 50점 이하 답은 나의 오답에 모여요</p></figure>
       </div>
 
       <div class="people"><span class="k mono">TEAM ANSTAR</span><span>이성희 <i class="mono">Leader</i></span><span>전하연 <i class="mono">Facilitator</i></span><span>김수민 <i class="mono">Writer</i></span><span>남채연 <i class="mono">PM</i></span><span class="w mono">with 정예한</span></div>
