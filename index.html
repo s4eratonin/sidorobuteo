@@ -95,6 +95,7 @@ h2.en{font-family:'JetBrains Mono','Noto Sans KR',monospace;font-weight:300;colo
 .lead,.card p,.screens p,.steps .row p,.say,.quote,h2,h3,.gate-note{text-wrap:pretty}
 .nb{white-space:nowrap}
 h3{margin:0;font-size:17px;font-weight:700;line-height:1.45;letter-spacing:-.01em}
+.film{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}.film video{width:100%;height:100%;display:block}
 .sub{font-size:12px;letter-spacing:.24em;color:var(--mute);margin:calc(var(--sec)*.72) 0 20px;display:flex;align-items:center;gap:14px}
 .sub::after{content:"";flex:1;height:1px;background:var(--line)}
 .card{border:1px solid var(--line);border-radius:16px;padding:20px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.016))}
@@ -304,6 +305,7 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
       <a href="#secret">MISSION</a>
       <a href="#team-a">TEAM A</a>
       <a href="#team-b">TEAM B</a>
+      <a href="#showcase">SHOWCASE</a>
       <a href="#mentoring">MENTORING</a>
       <a href="#people">PEOPLE</a>
     </nav>
@@ -383,6 +385,8 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
         </div>
       </div>
 
+      <p class="sub mono">PROMO FILM</p>
+      <div class="film"><video controls playsinline preload="none" poster="img/promo_a.jpg" aria-label="UXTIONARY 홍보영상"><source src="video/promo_a.mp4" type="video/mp4"></video></div>
       <p class="sub mono">BACKGROUND</p>
       <h3 style="font-size:clamp(19px,5vw,22px)">읽고 이해하는 데서 끝나는 UX 학습</h3>
       <p class="lead" style="margin-top:12px">게슈탈트 이론, 피츠의 법칙, 시스템 상태의 가시성. 개념의 이름과 뜻은 알아도, 화면을 만들 때 제대로 적용하고 있는지는 확신하기 어렵습니다. 기존의 학습은 대부분 읽고 이해하는 데서 끝나기 때문입니다.</p>
@@ -505,6 +509,8 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
         </div>
       </div>
 
+      <p class="sub mono">PROMO FILM</p>
+      <div class="film"><video controls playsinline preload="none" poster="img/promo_b.jpg" aria-label="SEEDO 홍보영상"><source src="video/promo_b.mp4" type="video/mp4"></video></div>
       <p class="sub mono">BACKGROUND</p>
       <h3 style="font-size:clamp(19px,5vw,22px)">개념 복습으로만 끝나던 UX 학습</h3>
       <p class="lead" style="margin-top:12px">화면을 보면 어디가 불편한지는 느껴요. 그런데 왜 불편한지를 원칙의 이름과 근거로 설명하려면 말이 막혀요. 기존 학습 앱은 개념을 읽고 퀴즈를 맞히는 데서 끝나고, 피드백도 점수 하나로 끝나요.</p>
@@ -618,9 +624,18 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
     </div>
   </section>
 
+  <section id="showcase">
+    <div class="wrap">
+      <p class="label mono">05 / SHOWCASE</p>
+      <h2>12월 12일,<br>성과 보고회</h2>
+      <p class="lead">두 팀이 서로의 결과물을 처음 본 날입니다. 입장부터 발표, 현장 사진, 두 팀의 홍보영상까지 담았습니다.</p>
+      <div style="margin-top:28px"><div class="film"><video controls playsinline preload="none" poster="img/session.jpg" aria-label="성과 보고회 영상"><source src="video/session.mp4" type="video/mp4"></video></div></div>
+    </div>
+  </section>
+
   <section id="mentoring">
     <div class="wrap">
-      <p class="label mono">05 / MENTORING</p>
+      <p class="label mono">06 / MENTORING</p>
       <div class="mentor">
         <div>
           <h2>두 팀을 모두 아는<br>단 한 사람</h2>
@@ -644,7 +659,7 @@ footer .support{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line
 
   <section id="people">
     <div class="wrap">
-      <p class="label mono">06 / PEOPLE</p>
+      <p class="label mono">07 / PEOPLE</p>
       <h2 class="en">Made by</h2>
       <div class="roster">
         <div class="card"><div class="k mono" style="color:var(--a)">TEAM A · UXTIONARY</div><ul class="rl"><li><b>박새라</b><span class="mono">Leader, PM</span></li><li><b>엄지원</b><span class="mono">Writer</span></li><li><b>이희진</b><span class="mono">Facilitator</span></li><li><b>이예빈</b><span class="mono">Scheduler</span></li></ul><p class="with2 mono">with <b>박다은</b></p></div>
